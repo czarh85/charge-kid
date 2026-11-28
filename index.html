@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Charge Kid -- an unofficial Virtual Boy port of USPGameDev's puzzle-platformer. Closed private beta; no ROM download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Charge Kid -- Virtual Boy port (closed beta)">
+<meta property="og:description" content="18 stages across six industrial sectors in Virtual Boy stereo 3D. Closed private beta; get the original PC game by USPGameDev on itch.io.">
+<meta property="og:url" content="https://czarh85.github.io/charge-kid/">
+<meta property="og:image" content="https://czarh85.github.io/charge-kid/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>&#128308;</text></svg>">
+<style>
+  :root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>CHARGE KID -- Virtual Boy port</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --nuit:#080000; --nuit-2:#120303; --trait:#3d0f0e;
+    --r1:#7a1515; --r2:#c42020; --r3:#ff3b30;
+    --pale:#ffc9c4; --sourd:#a8706d;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--nuit)}
+  body{
+    margin:0;font-family:var(--mono);color:var(--pale);font-size:15px;line-height:1.65;
+    padding-block:0 72px;padding-left:16px;padding-right:16px;
+    background:radial-gradient(1200px 520px at 50% -200px,#2c0808 0%,rgba(8,0,0,0) 72%),var(--nuit);
+  }
+  .wrap{max-width:860px;margin:0 auto}
+
+  header{padding-block:28px 30px}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--r2);margin:0 0 18px}
+  h1{font-size:clamp(30px,7vw,52px);line-height:1.04;margin:0 0 18px;color:var(--r3);
+     font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+  .accroche{font-size:clamp(17px,2.6vw,20px);color:var(--pale);margin:0;max-width:60ch}
+  .accroche b{color:var(--r3);font-weight:600}
+
+  h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--r3);
+     font-weight:700;margin:48px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--trait)}
+  .sub{font-size:13px;color:var(--sourd);margin:12px 0 24px;max-width:64ch}
+  p{max-width:64ch}
+
+  figure{margin:0 0 28px}
+  figure img{display:block;width:100%;max-width:100%;height:auto;
+             image-rendering:crisp-edges;image-rendering:pixelated;border:1px solid var(--trait);background:#000}
+  figcaption{font-size:12.5px;color:var(--sourd);margin-top:9px}
+  figcaption b{color:var(--pale);font-weight:600}
+
+  .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-bottom:28px}
+  .duo figure{margin:0}
+
+  ul{padding-left:20px;margin:0 0 18px;display:grid;gap:10px;max-width:64ch}
+  li b{color:var(--pale);font-weight:600}
+  code{background:var(--nuit-2);border:1px solid var(--trait);padding:1px 6px;color:var(--r3);font-size:.92em}
+
+  .appel{border-left:3px solid var(--r3);background:var(--nuit-2);padding:18px 20px;margin:24px 0}
+  .appel p{margin:0 0 10px}
+  .appel p:last-child{margin:0}
+
+  .source{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);
+          padding:20px 0;margin:28px 0 0}
+  .source p{margin:0 0 12px}
+  .source p:last-child{margin:0}
+  .source b{color:var(--pale);font-weight:600}
+
+  a{color:var(--r3);text-decoration-color:var(--r1);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--r3)}
+  a:focus-visible{outline:2px solid var(--r3);outline-offset:3px}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--trait);
+         font-size:12px;color:var(--sourd);line-height:1.85}
+  footer p{margin:0 0 8px}
+  footer b{color:var(--pale);font-weight:600}
+
+  /* Shared top bar: identical geometry on Project and Beta pages. */
+  header.bandeau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+    gap:.5rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid #3a0a0a;
+    width:min(calc(75rem - 32px),calc(100vw - 32px));position:relative;left:50%;
+    transform:translateX(-50%);
+    font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f2d6d6}
+  .bandeau a{color:#ff2a2a;text-decoration-color:currentColor;text-underline-offset:auto}
+  .bandeau a:focus-visible{outline:2px solid #ff2a2a;outline-offset:2px}
+  .bandeau .marque{margin:0;max-width:none;font-weight:700;letter-spacing:.12em}
+  .bandeau .marque a{text-decoration:none}
+  .bandeau .marque span{color:#a86060;font-weight:400;letter-spacing:0;margin-left:.4rem}
+  .bandeau nav a{margin-right:1rem}
+  .bandeau nav a:last-child{margin-right:0}
+  .bandeau nav a[aria-current]{color:#f2d6d6;text-decoration:none}
+  .bandeau nav.jeux{padding-left:1rem;border-left:1px solid #3a0a0a}
+  .bandeau nav.jeux a{color:#d84a4a}
+  footer .autres{margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="bandeau">
+<p class="marque"><a href="beta/index.html">CHARGE KID</a> <span>closed beta</span></p>
+<nav><a href="beta/news.html">News</a> <a href="./" aria-current="page">Project</a></nav>
+<nav class="jeux" aria-label="Other Virtual Boy games"><a href="https://czarh85.github.io/virtual-red-shift/">Virtual Red Shift</a> <a href="https://czarh85.github.io/red-panic/">Red Panic</a> <a href="https://czarh85.github.io/virtual-breakout/">Virtual Breakout</a></nav>
+</header>
+
+<header>
+  <p class="eyebrow">Unofficial Nintendo Virtual Boy port &middot; closed beta</p>
+  <h1>Charge Kid</h1>
+  <p class="accroche">A precision puzzle-platformer across <b>18&nbsp;stages</b> and <b>six industrial sectors</b>, adapted to the Virtual Boy's stereoscopic 3D display and six-channel VSU sound chip.</p>
+  <div class="source">
+    <p><b>What the game is:</b> you carry one plasma orb and one jet-boost charge. Shoot switches and fuel tanks, hold to suspend or recall your orb, grapple straight to it in mid-air, and fire shots through quantum portals.</p>
+    <p><b>Who owns it:</b> <i>Charge Kid</i> (2019&ndash;2021) was created by <b>USPGameDev</b> &mdash; <b>Ayrton Makoto Euzebio Sato</b>, <b>Rafael de Lima Bordoni</b>, and <b>Vicente Reis de Souza Farias</b> (University of S&atilde;o Paulo). Source code is MIT; sprites by <a href="https://0x72.itch.io/">0x72</a> and sound effects by Vicente Reis de Souza Farias are CC-0; six musical pieces by <a href="https://steviasphere.bandcamp.com/">Stevia Sphere</a> are CC-BY-3.0 (transcribed here for the VSU).</p>
+  </div>
+</header>
+
+<h2 id="original">Get the original PC game</h2>
+<p>This Virtual Boy port is unofficial, free, and non-commercial &mdash; if you paid for it, you were scammed. Play and support USPGameDev's original <i>Charge Kid</i> on PC:</p>
+<ul>
+  <li><b>Full PC release (Windows, macOS, Linux):</b> <a href="https://rafaelbordoni.itch.io/charge-kid">rafaelbordoni.itch.io/charge-kid</a></li>
+  <li><b>Free GMTK 2019 jam prototype:</b> <a href="https://rafaelbordoni.itch.io/charge-kid-gmtk2019">rafaelbordoni.itch.io/charge-kid-gmtk2019</a></li>
+  <li><b>Upstream source code &amp; assets (MIT / CC):</b> <a href="https://gitlab.com/uspgamedev/charge_kid">gitlab.com/uspgamedev/charge_kid</a></li>
+</ul>
+
+<h2 id="status">Closed beta &mdash; no download</h2>
+<div class="appel">
+  <p><b>Nothing is distributed on this site:</b> there is no ROM, demo, or archive download here. Invited testers receive a private beta ROM in exchange for bug and hardware comfort reports. See <a href="beta/news.html#beta-build-1">News</a> for gameplay footage.</p>
+  <p>To join the closed beta, send a private message on Discord to <b>@henzelince</b>.</p>
+</div>
+<p>Anything shown here will be changed or removed immediately if the authors of <i>Charge Kid</i> ask.</p>
+
+<h2 id="screenshots">Screenshots</h2>
+<p class="sub">Unretouched left-eye captures (click to open at 4x). On a Virtual Boy, nine depth layers separate the backdrops, conduits, playfield, and foreground girders.</p>
+
+<figure><a href="img/x4/title-screen.png"><img src="img/title-screen.png" alt="Title screen: sculpted CHARGE KID logo over the live Foundry diorama, PRESS START, and the five-line Credits.h notice." width="768" height="448" loading="lazy"></a>
+<figcaption><b>Title screen.</b> The five-line port notice is compiled directly into the ROM.</figcaption></figure>
+
+<div class="duo">
+  <figure><a href="img/x4/sector-1-foundry.png"><img src="img/sector-1-foundry.png" alt="Sector 1, Foundry, room 309H8M: highlighted energy wires lit in bright red after hitting the switch." width="768" height="448" loading="lazy"></a>
+<figcaption><b>Foundry.</b> Two-state energy wires lead from each switch to its gate.</figcaption></figure>
+  <figure><a href="img/x4/sector-3-hydroponics.png"><img src="img/sector-3-hydroponics.png" alt="Sector 3, Space Hydroponics: climbing vine columns, fern planters, fuel tanks, and conduit pipes in background depth." width="768" height="448" loading="lazy"></a>
+<figcaption><b>Space Hydroponics.</b> Climbing vine columns, fern planters, and layered pipes.</figcaption></figure>
+</div>
+
+<div class="duo">
+  <figure><a href="img/x4/sector-5-core.png"><img src="img/sector-5-core.png" alt="Sector 5, Cyber Core: etched circuit plates and paired quantum portals." width="768" height="448" loading="lazy"></a>
+<figcaption><b>Cyber Core.</b> Portal puzzles and etched circuit bulkheads.</figcaption></figure>
+  <figure><a href="img/x4/view-wide-8px.png"><img src="img/view-wide-8px.png" alt="Stage 01 in WIDE 8px tactical camera scale, showing the whole room at a glance." width="768" height="448" loading="lazy"></a>
+<figcaption><b>Dual camera scale.</b> SELECT switches between 16px action view and 8px room view.</figcaption></figure>
+</div>
+
+<footer>
+  <p><b>Charge Kid</b> &copy; 2019&ndash;2021 Ayrton Makoto Euzebio Sato, Rafael de Lima Bordoni, Vicente Reis de Souza Farias (USPGameDev, MIT). Sprites: 0x72 (CC-0). Music: Vicente Reis de Souza Farias (CC-0) and Stevia Sphere (CC-BY-3.0).</p>
+  <p>Unofficial, non-commercial port built with <b>VUEngine</b> (Jorge Eremiev &amp; Christian Radke). Virtual Boy is a trademark of Nintendo; this project is not affiliated with USPGameDev or Nintendo.</p>
+  <p>No cookies. No analytics. No third-party scripts.</p>
+  <p class="autres"><b>Other Virtual Boy games:</b> <a href="https://czarh85.github.io/virtual-red-shift/">Virtual Red Shift</a>: an unofficial Virtual Boy port of VVVVVV, with a free demo. <a href="https://czarh85.github.io/red-panic/">Red Panic</a>: an original game for the Virtual Boy, with a free demo. <a href="https://czarh85.github.io/virtual-breakout/">Virtual Breakout</a>: a stereoscopic brick-breaker, free to download.</p>
+</footer>
+
+</div>
+</body>
+</html>
